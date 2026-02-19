@@ -42,6 +42,14 @@ export default function Layout() {
                 {mobileMenuOpen ? <X /> : <Menu />}
             </button>
 
+            {/* Mobile Overlay */}
+            {mobileMenuOpen && (
+                <div
+                    className="fixed inset-0 bg-black/60 z-30 lg:hidden backdrop-blur-sm"
+                    onClick={() => setMobileMenuOpen(false)}
+                />
+            )}
+
             {/* Sidebar */}
             <aside className={clsx(
                 "fixed inset-y-0 left-0 z-40 w-64 bg-surface-dark border-r border-input-border transform transition-transform duration-200 ease-in-out lg:translate-x-0 lg:static",
@@ -60,6 +68,7 @@ export default function Layout() {
                             <Link
                                 key={item.name}
                                 to={item.href}
+                                onClick={() => setMobileMenuOpen(false)}
                                 className={clsx(
                                     "flex items-center px-2 py-2 text-sm font-medium rounded-lg transition-colors group",
                                     isActive

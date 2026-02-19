@@ -224,8 +224,8 @@ export default function Batches() {
                                                 Máquina
                                                 <ArrowUpDown className={clsx("w-3 h-3 transition-colors", sortDir === 'asc' ? "text-primary" : "text-gray-500 group-hover/header:text-primary")} />
                                             </th>
-                                            <th className="pb-4 font-medium">Contador IN</th>
-                                            <th className="pb-4 font-medium">Contador OUT</th>
+                                            <th className="pb-4 font-medium hidden md:table-cell">Contador IN</th>
+                                            <th className="pb-4 font-medium hidden md:table-cell">Contador OUT</th>
                                             <th className="pb-4 font-medium">Lucro Bruto</th>
                                             <th className="pb-4 text-right">Ações</th>
                                         </tr>
@@ -241,7 +241,7 @@ export default function Batches() {
                                                         <span className="text-[10px] text-gray-500">Nº {reading.machine?.machine_number}</span>
                                                     </div>
                                                 </td>
-                                                <td className="py-4 font-mono text-gray-300">
+                                                <td className="py-4 font-mono text-gray-300 hidden md:table-cell">
                                                     {editingReadingId === reading.id ? (
                                                         <input
                                                             type="number"
@@ -251,7 +251,7 @@ export default function Batches() {
                                                         />
                                                     ) : reading.entry_counter}
                                                 </td>
-                                                <td className="py-4 font-mono text-gray-300">
+                                                <td className="py-4 font-mono text-gray-300 hidden md:table-cell">
                                                     {editingReadingId === reading.id ? (
                                                         <input
                                                             type="number"

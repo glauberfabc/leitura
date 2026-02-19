@@ -273,8 +273,8 @@ export default function Retention() {
                                 <th className="px-6 py-4 text-[10px] font-bold text-gray-500 uppercase tracking-widest w-10"></th>
                                 <th className="px-6 py-4 text-[10px] font-bold text-gray-500 uppercase tracking-widest">Semana / Casino</th>
                                 <th className="px-6 py-4 text-[10px] font-bold text-gray-500 uppercase tracking-widest text-right">Saldo Líquido</th>
-                                <th className="px-6 py-4 text-[10px] font-bold text-gray-500 uppercase tracking-widest text-center">Retenção Médio %</th>
-                                <th className="px-6 py-4 text-[10px] font-bold text-gray-500 uppercase tracking-widest text-right">Ações</th>
+                                <th className="px-6 py-4 text-[10px] font-bold text-gray-500 uppercase tracking-widest text-center hidden md:table-cell">Retenção Médio %</th>
+                                <th className="px-6 py-4 text-[10px] font-bold text-gray-500 uppercase tracking-widest text-right hidden md:table-cell">Ações</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-input-border/50">
@@ -313,12 +313,20 @@ export default function Retention() {
                                                 <div className="font-bold text-white">
                                                     {batch.start_date ? `${format(new Date(batch.start_date + 'T00:00:00'), 'dd/MM')} - ${format(new Date(batch.end_date + 'T00:00:00'), 'dd/MM')}` : format(new Date(batch.created_at), 'dd/MM/yyyy')}
                                                 </div>
-                                                <div className="text-[10px] text-gray-500 uppercase mt-0.5">{batch.casino?.name}</div>
+                                                <div className="flex items-center gap-2 mt-0.5">
+                                                    <span className="text-[10px] text-gray-500 uppercase">{batch.casino?.name}</span>
+                                                    <span className={clsx(
+                                                        "text-[10px] font-bold md:hidden",
+                                                        hasData ? "text-primary" : "text-gray-600"
+                                                    )}>
+                                                        • {retention}{hasData && '%'}
+                                                    </span>
+                                                </div>
                                             </td>
                                             <td className="px-6 py-4 text-right">
-                                                <span className="font-black text-white">R$ {saldo.toLocaleString()}</span>
+                                                <span className="font-black text-white whitespace-nowrap">R$ {saldo.toLocaleString()}</span>
                                             </td>
-                                            <td className="px-6 py-4">
+                                            <td className="px-6 py-4 hidden md:table-cell">
                                                 <div className="flex flex-col items-center gap-1.5">
                                                     <span className={clsx(
                                                         "text-sm font-black",
@@ -336,7 +344,7 @@ export default function Retention() {
                                                     )}
                                                 </div>
                                             </td>
-                                            <td className="px-6 py-4 text-right">
+                                            <td className="px-6 py-4 text-right hidden md:table-cell">
                                                 <button className="text-[10px] font-bold text-primary group-hover:underline uppercase tracking-widest">
                                                     {isExpanded ? 'Recolher' : 'Ver Máquinas'}
                                                 </button>
