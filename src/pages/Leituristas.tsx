@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { useAuthStore } from '../lib/store'
 import { Plus, Users, Shield, Loader2 } from 'lucide-react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { supabase } from '../lib/supabase'
@@ -20,7 +19,6 @@ const fetchLeituristas = async () => {
 }
 
 export default function Leituristas() {
-    const { signOut } = useAuthStore()
     const queryClient = useQueryClient()
     const [isModalOpen, setIsModalOpen] = useState(false)
 

@@ -23,7 +23,7 @@ const COLORS = ['#13ec5b', '#0fb847', '#326744', '#193322', '#0a160e', '#22c55e'
 // For MVP, we calculate totals from 'readings' table locally or via simple aggregation query.
 // Real app should use Edge Function or View for performance.
 
-const fetchDashboardStats = async (role: string, adminId: string | null = null, userId: string = '') => {
+const fetchDashboardStats = async (role: string, userId: string = '') => {
     // If Super Admin: All readings
     // If Admin: Readings from machines in casinos owned by me
     // If Leiturista: No Dashboard access usually, or limited view.
@@ -135,7 +135,7 @@ export default function Dashboard() {
 
     const { data: stats, isLoading } = useQuery({
         queryKey: ['dashboard-stats'],
-        queryFn: () => fetchDashboardStats(role || '', null, user?.id),
+        queryFn: () => fetchDashboardStats(role || '', user?.id),
         enabled: !!role
     })
 

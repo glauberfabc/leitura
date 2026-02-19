@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { api } from '../services/api'
-import type { Machine, Casino } from '../services/api'
 import { useQuery } from '@tanstack/react-query'
 import { supabase } from '../lib/supabase'
 import { Calculator, Loader2, ChevronRight, CheckCircle2, History, Pencil } from 'lucide-react'
